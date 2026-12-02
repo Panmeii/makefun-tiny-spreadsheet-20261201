@@ -51,7 +51,7 @@ const bn=(op,a,b)=>{if(op=='&'){const s=T(a),t=T(b);return e(s)?s:e(t)?t:s+t;}
 if(op>='<'&&op<'^'){if(e(a))return a;if(e(b))return b;const o=O(a,b);return op=='='?o==0:op=='<>'?o!=0:op=='<'?o<0:op=='>'?o>0:op=='<='?o<=0:o>=0;}
 const x=N(a),y=N(b);if(e(x))return x;if(e(y))return y;
 const z={'+':x+y,'-':x-y,'*':x*y}[op];if(z!=null)return z;if(op=='/')return y==0?Z:x/y;
-if(x==0&&y==0)return U;if(x==0&&y<0)return Z;const p=x**y;return p!=p?U:p;};
+if(x==0)return y<0?Z:y==0?U:0;const p=x**y;return p!=p?U:p;};
 function ev(n){const t=n[0];if(t=='l')return n[1];if(t=='g')return n[2]?g(n[1][0],n[1][1]):V;
 if(t=='n'){const v=N(ev(n[2]));return e(v)?v:n[1]=='-'?-v:v/100;}
 if(t=='f'){const f=F[n[1]];return f?f(n[2]):M;}
@@ -61,4 +61,4 @@ return[fr.map(r=>r+'\t'+fm(g(...at(r)))+'\n').join(''),fr];}
 function vf(o,rs){return o.split('\n').length-1!==rs.length||Buffer.byteLength(o)>65536||!/^([A-Z]\d+\t.*\n)*$/.test(o)?1:0;}
 for(const id of fs.readdirSync(I).sort()){const t=fs.readFileSync(I+'/'+id+'/workbook.txt','utf8'),[o,fr]=wb(t);
 fs.mkdirSync(P+'/'+id,{recursive:true});fs.writeFileSync(P+'/'+id+'/values.txt',o);
-if(wb(t)[0]!==o||vf(o,fr))process.exit(1);}
+if(wb(t)[0]!==o||vf(o,fr))process.exitCode=1;}
